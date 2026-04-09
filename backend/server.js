@@ -23,3 +23,14 @@ app.listen(PORT, () => {
 app.get('/', (req, res) => {
   res.send('API de catálogo funcionando. Usar /api/products para obtener los datos.');
 });
+
+// server.js
+const express = require('express');
+const productRoutes = require('./routes/products');
+const webhookRoutes = require('./routes/webhookRoutes');
+
+app.use(express.json({
+    verify: (req, res, buf) => { req.rawBody = buf; }
+}));
+
+app.use('/api/webhooks', webhookRoutes); 
